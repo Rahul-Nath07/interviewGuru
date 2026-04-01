@@ -1,4 +1,4 @@
-import { useUser } from "@clerk/clerk-react";
+// import { useUser } from "@clerk/clerk-react";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { useEndSession, useJoinSession, useSessionById } from "../hooks/useSessions";
@@ -7,18 +7,18 @@ import { executeCode } from "../lib/piston";
 import Navbar from "../components/Navbar";
 import { Panel, PanelGroup, PanelResizeHandle } from "react-resizable-panels";
 import { getDifficultyBadgeClass } from "../lib/utils";
-import { Loader2Icon, LogOutIcon, PhoneOffIcon } from "lucide-react";
+import { Loader2Icon, LogOutIcon } from "lucide-react";
 import CodeEditorPanel from "../components/CodeEditorPanel";
 import OutputPanel from "../components/OutputPanel";
-
-import useStreamClient from "../hooks/useStreamClient";
-import { StreamCall, StreamVideo } from "@stream-io/video-react-sdk";
+import useWebSocket from "../hooks/useWebSocket";
 import VideoCallUI from "../components/VideoCallUI";
 
 function SessionPage() {
+
   const navigate = useNavigate();
   const { id } = useParams();
-  const { user } = useUser();
+  // Clerk authentication disabled for college use
+  const user = { id: "demo-user" };
   const [output, setOutput] = useState(null);
   const [isRunning, setIsRunning] = useState(false);
 
@@ -28,14 +28,20 @@ function SessionPage() {
   const endSessionMutation = useEndSession();
 
   const session = sessionData?.session;
-  const isHost = session?.host?.clerkId === user?.id;
-  const isParticipant = session?.participant?.clerkId === user?.id;
+  const isHost = true;
+  const isParticipant = true;
 
-  const { call, channel, chatClient, isInitializingCall, streamClient } = useStreamClient(
+  const userData = {
+    userId: user.id,
+    userName: "Demo User",
+  };
+
+  const { localStream, peers, remoteUsers, messages, sendMessage, isInitializing } = useWebSocket(
     session,
     loadingSession,
     isHost,
-    isParticipant
+    isParticipant,
+    userData
   );
 
   // find the problem data based on session problem title
@@ -96,7 +102,7 @@ function SessionPage() {
   };
 
   return (
-    <div className="h-screen bg-base-100 flex flex-col">
+    <div className="h-screen bg-white flex flex-col">
       <Navbar />
 
       <div className="flex-1">
@@ -106,9 +112,9 @@ function SessionPage() {
             <PanelGroup direction="vertical">
               {/* PROBLEM DSC PANEL */}
               <Panel defaultSize={50} minSize={20}>
-                <div className="h-full overflow-y-auto bg-base-200">
+                <div className="h-full overflow-y-auto bg-gray-100">
                   {/* HEADER SECTION */}
-                  <div className="p-6 bg-base-100 border-b border-base-300">
+                  <div className="p-6 bg-white border-b border-black">
                     <div className="flex items-start justify-between mb-3">
                       <div>
                         <h1 className="text-3xl font-bold text-base-content">
@@ -136,7 +142,7 @@ function SessionPage() {
                           <button
                             onClick={handleEndSession}
                             disabled={endSessionMutation.isPending}
-                            className="btn btn-error btn-sm gap-2"
+                            className="btn btn-black btn-sm gap-2 text-white"
                           >
                             {endSessionMutation.isPending ? (
                               <Loader2Icon className="w-4 h-4 animate-spin" />
@@ -147,7 +153,7 @@ function SessionPage() {
                           </button>
                         )}
                         {session?.status === "completed" && (
-                          <span className="badge badge-ghost badge-lg">Completed</span>
+                          <span className="badge badge-black badge-lg text-white">Completed</span>
                         )}
                       </div>
                     </div>
@@ -181,7 +187,7 @@ function SessionPage() {
                                 <span className="badge badge-sm">{idx + 1}</span>
                                 <p className="font-semibold text-base-content">Example {idx + 1}</p>
                               </div>
-                              <div className="bg-base-200 rounded-lg p-4 font-mono text-sm space-y-1.5">
+                              <div className="bg-gray-100 rounded-lg p-4 font-mono text-sm space-y-1.5">
                                 <div className="flex gap-2">
                                   <span className="text-primary font-bold min-w-[70px]">
                                     Input:
@@ -227,7 +233,7 @@ function SessionPage() {
                 </div>
               </Panel>
 
-              <PanelResizeHandle className="h-2 bg-base-300 hover:bg-primary transition-colors cursor-row-resize" />
+              <PanelResizeHandle className="h-2 bg-gray-300 hover:bg-black transition-colors cursor-row-resize" />
 
               <Panel defaultSize={50} minSize={20}>
                 <PanelGroup direction="vertical">
@@ -242,7 +248,7 @@ function SessionPage() {
                     />
                   </Panel>
 
-                  <PanelResizeHandle className="h-2 bg-base-300 hover:bg-primary transition-colors cursor-row-resize" />
+                  <PanelResizeHandle className="h-2 bg-gray-300 hover:bg-black transition-colors cursor-row-resize" />
 
                   <Panel defaultSize={30} minSize={15}>
                     <OutputPanel output={output} />
@@ -252,37 +258,40 @@ function SessionPage() {
             </PanelGroup>
           </Panel>
 
-          <PanelResizeHandle className="w-2 bg-base-300 hover:bg-primary transition-colors cursor-col-resize" />
+          <PanelResizeHandle className="w-2 bg-gray-300 hover:bg-black transition-colors cursor-col-resize" />
 
           {/* RIGHT PANEL - VIDEO CALLS & CHAT */}
           <Panel defaultSize={50} minSize={30}>
-            <div className="h-full bg-base-200 p-4 overflow-auto">
-              {isInitializingCall ? (
+            <div className="h-full bg-gray-100 p-4 overflow-auto">
+              {isInitializing ? (
                 <div className="h-full flex items-center justify-center">
                   <div className="text-center">
                     <Loader2Icon className="w-12 h-12 mx-auto animate-spin text-primary mb-4" />
                     <p className="text-lg">Connecting to video call...</p>
                   </div>
                 </div>
-              ) : !streamClient || !call ? (
+              ) : !localStream ? (
                 <div className="h-full flex items-center justify-center">
-                  <div className="card bg-base-100 shadow-xl max-w-md">
+                  <div className="card bg-white shadow-xl max-w-md border border-black">
                     <div className="card-body items-center text-center">
                       <div className="w-24 h-24 bg-error/10 rounded-full flex items-center justify-center mb-4">
-                        <PhoneOffIcon className="w-12 h-12 text-error" />
+                        <Loader2Icon className="w-12 h-12 text-error" />
                       </div>
-                      <h2 className="card-title text-2xl">Connection Failed</h2>
-                      <p className="text-base-content/70">Unable to connect to the video call</p>
+                      <h2 className="card-title text-2xl">Loading Camera</h2>
+                      <p className="text-base-content/70">Please allow camera access to continue</p>
                     </div>
                   </div>
                 </div>
               ) : (
                 <div className="h-full">
-                  <StreamVideo client={streamClient}>
-                    <StreamCall call={call}>
-                      <VideoCallUI chatClient={chatClient} channel={channel} />
-                    </StreamCall>
-                  </StreamVideo>
+                  <VideoCallUI 
+                    localStream={localStream} 
+                    peers={peers} 
+                    remoteUsers={remoteUsers} 
+                    messages={messages} 
+                    sendMessage={sendMessage}
+                    isInitializing={isInitializing}
+                  />
                 </div>
               )}
             </div>

@@ -1,46 +1,38 @@
-import { Inngest } from "inngest";
-import { connectDB } from "./db.js";
 import User from "../models/User.js";
-import { deleteStreamUser, upsertStreamUser } from "./stream.js";
+import { connectDB } from "./db.js";
 
-export const inngest = new Inngest({ id: "talent-iq" });
-
-const syncUser = inngest.createFunction(
-  { id: "sync-user" },
-  { event: "clerk/user.created" },
-  async ({ event }) => {
+// This will handle signals from Clerk webhooks or direct user operations
+export const syncUserWithDatabase = async (clerkId, userData) => {
+  try {
     await connectDB();
 
-    const { id, email_addresses, first_name, last_name, image_url } = event.data;
+    const { email, name, image } = userData;
 
-    const newUser = {
-      clerkId: id,
-      email: email_addresses[0]?.email_address,
-      name: `${first_name || ""} ${last_name || ""}`,
-      profileImage: image_url,
-    };
+    const user = await User.findOneAndUpdate(
+      { clerkId },
+      {
+        email,
+        name,
+        profileImage: image,
+      },
+      { upsert: true, new: true }
+    );
 
-    await User.create(newUser);
-
-    await upsertStreamUser({
-      id: newUser.clerkId.toString(),
-      name: newUser.name,
-      image: newUser.profileImage,
-    });
+    console.log("User synced successfully:", user);
+    return user;
+  } catch (error) {
+    console.error("Error syncing user:", error);
+    throw error;
   }
-);
+};
 
-const deleteUserFromDB = inngest.createFunction(
-  { id: "delete-user-from-db" },
-  { event: "clerk/user.deleted" },
-  async ({ event }) => {
+export const deleteUserFromDatabase = async (clerkId) => {
+  try {
     await connectDB();
-
-    const { id } = event.data;
-    await User.deleteOne({ clerkId: id });
-
-    await deleteStreamUser(id.toString());
+    await User.deleteOne({ clerkId });
+    console.log("User deleted successfully:", clerkId);
+  } catch (error) {
+    console.error("Error deleting user:", error);
+    throw error;
   }
-);
-
-export const functions = [syncUser, deleteUserFromDB];
+};

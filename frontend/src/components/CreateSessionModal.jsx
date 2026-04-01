@@ -15,19 +15,19 @@ function CreateSessionModal({
 
   return (
     <div className="modal modal-open">
-      <div className="modal-box max-w-2xl">
-        <h3 className="font-bold text-2xl mb-6">Create New Session</h3>
+      <div className="modal-box max-w-2xl bg-white border-2 border-black">
+        <h3 className="font-bold text-2xl mb-6 text-black">Create New Session</h3>
 
         <div className="space-y-8">
           {/* PROBLEM SELECTION */}
           <div className="space-y-2">
             <label className="label">
-              <span className="label-text font-semibold">Select Problem</span>
-              <span className="label-text-alt text-error">*</span>
+              <span className="label-text font-semibold text-black">Select Problem</span>
+              <span className="label-text-alt text-black">*</span>
             </label>
 
             <select
-              className="select w-full"
+              className="select w-full border-black bg-white text-black"
               value={roomConfig.problem}
               onChange={(e) => {
                 const selectedProblem = problems.find((p) => p.title === e.target.value);
@@ -51,7 +51,7 @@ function CreateSessionModal({
 
           {/* ROOM SUMMARY */}
           {roomConfig.problem && (
-            <div className="alert alert-success">
+            <div className="alert bg-black border-2 border-black text-white">
               <Code2Icon className="size-5" />
               <div>
                 <p className="font-semibold">Room Summary:</p>
@@ -67,12 +67,12 @@ function CreateSessionModal({
         </div>
 
         <div className="modal-action">
-          <button className="btn btn-ghost" onClick={onClose}>
+          <button className="btn border-2 border-black bg-white text-black hover:bg-black hover:text-white" onClick={onClose}>
             Cancel
           </button>
 
           <button
-            className="btn btn-primary gap-2"
+            className="btn btn-black gap-2 text-white hidden"
             onClick={onCreateRoom}
             disabled={isCreating || !roomConfig.problem}
           >

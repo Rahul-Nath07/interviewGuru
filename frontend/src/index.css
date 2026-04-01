@@ -3,6 +3,10 @@
   themes: all;
 }
 
+body, html {
+  font-family: 'Inter', Arial, sans-serif;
+}
+
 /* Add cursor pointer to buttons by default - this is coming from tailwind docs */
 @layer base {
   button:not(:disabled),

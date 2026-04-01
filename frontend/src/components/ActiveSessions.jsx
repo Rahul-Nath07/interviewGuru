@@ -12,21 +12,21 @@ import { getDifficultyBadgeClass } from "../lib/utils";
 
 function ActiveSessions({ sessions, isLoading, isUserInSession }) {
   return (
-    <div className="lg:col-span-2 card bg-base-100 border-2 border-primary/20 hover:border-primary/30 h-full">
+    <div className="lg:col-span-2 card bg-white border-2 border-black h-full">
       <div className="card-body">
         {/* HEADERS SECTION */}
         <div className="flex items-center justify-between mb-6">
           {/* TITLE AND ICON */}
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-gradient-to-br from-primary to-secondary rounded-xl">
-              <ZapIcon className="size-5" />
+            <div className="p-2 bg-black rounded-xl">
+              <ZapIcon className="size-5 text-white" />
             </div>
             <h2 className="text-2xl font-black">Live Sessions</h2>
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="size-2 bg-success rounded-full" />
-            <span className="text-sm font-medium text-success">{sessions.length} active</span>
+            <div className="size-2 bg-black rounded-full" />
+            <span className="text-sm font-medium text-black">{sessions.length} active</span>
           </div>
         </div>
 
@@ -34,20 +34,20 @@ function ActiveSessions({ sessions, isLoading, isUserInSession }) {
         <div className="space-y-3 max-h-[400px] overflow-y-auto pr-2">
           {isLoading ? (
             <div className="flex items-center justify-center py-20">
-              <LoaderIcon className="size-10 animate-spin text-primary" />
+              <LoaderIcon className="size-10 animate-spin text-black" />
             </div>
           ) : sessions.length > 0 ? (
             sessions.map((session) => (
               <div
                 key={session._id}
-                className="card bg-base-200 border-2 border-base-300 hover:border-primary/50"
+                className="card bg-gray-100 border-2 border-black hover:border-black"
               >
                 <div className="flex items-center justify-between gap-4 p-5">
                   {/* LEFT SIDE */}
                   <div className="flex items-center gap-4 flex-1">
-                    <div className="relative size-14 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                    <div className="relative size-14 rounded-xl bg-black flex items-center justify-center">
                       <Code2Icon className="size-7 text-white" />
-                      <div className="absolute -top-1 -right-1 size-4 bg-success rounded-full border-2 border-base-100" />
+                      <div className="absolute -top-1 -right-1 size-4 bg-black rounded-full border-2 border-white" />
                     </div>
 
                     <div className="flex-1 min-w-0">
@@ -73,9 +73,9 @@ function ActiveSessions({ sessions, isLoading, isUserInSession }) {
                           <span className="text-xs">{session.participant ? "2/2" : "1/2"}</span>
                         </div>
                         {session.participant && !isUserInSession(session) ? (
-                          <span className="badge badge-error badge-sm">FULL</span>
+                          <span className="badge badge-black badge-sm">FULL</span>
                         ) : (
-                          <span className="badge badge-success badge-sm">OPEN</span>
+                          <span className="badge badge-black badge-sm">OPEN</span>
                         )}
                       </div>
                     </div>
@@ -84,7 +84,7 @@ function ActiveSessions({ sessions, isLoading, isUserInSession }) {
                   {session.participant && !isUserInSession(session) ? (
                     <button className="btn btn-disabled btn-sm">Full</button>
                   ) : (
-                    <Link to={`/session/${session._id}`} className="btn btn-primary btn-sm gap-2">
+                    <Link to={`/session/${session._id}`} className="btn btn-black btn-sm gap-2 text-white">
                       {isUserInSession(session) ? "Rejoin" : "Join"}
                       <ArrowRightIcon className="size-4" />
                     </Link>
@@ -94,7 +94,7 @@ function ActiveSessions({ sessions, isLoading, isUserInSession }) {
             ))
           ) : (
             <div className="text-center py-16">
-              <div className="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-primary/20 to-secondary/20 rounded-3xl flex items-center justify-center">
+              <div className="w-20 h-20 mx-auto mb-4 bg-gray-200 rounded-3xl flex items-center justify-center">
                 <SparklesIcon className="w-10 h-10 text-primary/50" />
               </div>
               <p className="text-lg font-semibold opacity-70 mb-1">No active sessions</p>

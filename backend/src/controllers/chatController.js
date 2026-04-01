@@ -1,12 +1,10 @@
-import { chatClient } from "../lib/stream.js";
+// Chat is now handled via WebSocket connections
+// This endpoint can be used for user authentication verification
 
 export async function getStreamToken(req, res) {
   try {
-    // use clerkId for Stream (not mongodb _id)=> it should match the id we have in the stream dashboard
-    const token = chatClient.createToken(req.user.clerkId);
-
+    // Return user info for client-side WebSocket authentication
     res.status(200).json({
-      token,
       userId: req.user.clerkId,
       userName: req.user.name,
       userImage: req.user.image,

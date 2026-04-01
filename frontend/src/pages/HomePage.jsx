@@ -8,38 +8,36 @@ import {
   VideoIcon,
   ZapIcon,
 } from "lucide-react";
-import { SignInButton } from "@clerk/clerk-react";
+// import { SignInButton } from "@clerk/clerk-react";
 
 function HomePage() {
   return (
-    <div className="bg-gradient-to-br from-base-100 via-base-200 to-base-300">
+    <div className="bg-white">
       {/* NAVBAR */}
-      <nav className="bg-base-100/80 backdrop-blur-md border-b border-primary/20 sticky top-0 z-50 shadow-lg">
+      <nav className="bg-white border-b border-black sticky top-0 z-50 shadow-lg">
         <div className="max-w-7xl mx-auto p-4 flex items-center justify-between">
           {/* LOGO */}
           <Link
             to={"/"}
             className="flex items-center gap-3 hover:scale-105 transition-transform duration-200"
           >
-            <div className="size-10 rounded-xl bg-gradient-to-br from-primary via-secondary to-accent flex items-center justify-center shadow-lg">
+            <div className="size-10 rounded-xl bg-black flex items-center justify-center shadow-lg">
               <SparklesIcon className="size-6 text-white" />
             </div>
 
             <div className="flex flex-col">
-              <span className="font-black text-xl bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent font-mono tracking-wider">
-                Talent IQ
+              <span className="font-black text-xl text-black font-mono tracking-wider">
+                InterviewGuru
               </span>
-              <span className="text-xs text-base-content/60 font-medium -mt-1">Code Together</span>
+              <span className="text-xs text-black/60 font-medium -mt-1">Master Your Interviews</span>
             </div>
           </Link>
 
           {/* AUTH BTN */}
-          <SignInButton mode="modal">
-            <button className="group px-6 py-3 bg-gradient-to-r from-primary to-secondary rounded-xl text-white font-semibold text-sm shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105 flex items-center gap-2">
-              <span>Get Started</span>
-              <ArrowRightIcon className="size-4 group-hover:translate-x-0.5 transition-transform" />
-            </button>
-          </SignInButton>
+          <button className="group px-6 py-3 bg-black rounded-xl text-white font-semibold text-sm shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105 flex items-center gap-2">
+            <span>Get Started</span>
+            <ArrowRightIcon className="size-4 group-hover:translate-x-0.5 transition-transform" />
+          </button>
         </div>
       </nav>
 
@@ -48,50 +46,48 @@ function HomePage() {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* LEFT CONTENT */}
           <div className="space-y-8">
-            <div className="badge badge-primary badge-lg">
+            <div className="badge badge-black badge-lg">
               <ZapIcon className="size-4" />
               Real-time Collaboration
             </div>
 
-            <h1 className="text-5xl lg:text-7xl font-black leading-tight">
-              <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+            <h1 className="text-5xl lg:text-7xl font-black leading-tight text-black">
+              <span>
                 Code Together,
               </span>
               <br />
-              <span className="text-base-content">Learn Together</span>
+              <span className="text-black">Learn Together</span>
             </h1>
 
-            <p className="text-xl text-base-content/70 leading-relaxed max-w-xl">
+            <p className="text-xl text-black/70 leading-relaxed max-w-xl">
               The ultimate platform for collaborative coding interviews and pair programming.
               Connect face-to-face, code in real-time, and ace your technical interviews.
             </p>
 
             {/* FEATURE PILLS */}
             <div className="flex flex-wrap gap-3">
-              <div className="badge badge-lg badge-outline">
-                <CheckIcon className="size-4 text-success" />
+              <div className="badge badge-lg badge-outline badge-black">
+                <CheckIcon className="size-4 text-black" />
                 Live Video Chat
               </div>
-              <div className="badge badge-lg badge-outline">
-                <CheckIcon className="size-4 text-success" />
+              <div className="badge badge-lg badge-outline badge-black">
+                <CheckIcon className="size-4 text-black" />
                 Code Editor
               </div>
-              <div className="badge badge-lg badge-outline">
-                <CheckIcon className="size-4 text-success" />
+              <div className="badge badge-lg badge-outline badge-black">
+                <CheckIcon className="size-4 text-black" />
                 Multi-Language
               </div>
             </div>
 
             {/* CTA Buttons */}
             <div className="flex flex-wrap gap-4">
-              <SignInButton mode="modal">
-                <button className="btn btn-primary btn-lg">
-                  Start Coding Now
-                  <ArrowRightIcon className="size-5" />
-                </button>
-              </SignInButton>
+              <button className="btn btn-black btn-lg">
+                Start Coding Now
+                <ArrowRightIcon className="size-5" />
+              </button>
 
-              <button className="btn btn-outline btn-lg">
+              <button className="btn btn-outline btn-lg border-black text-black hover:bg-black hover:text-white">
                 <VideoIcon className="size-5" />
                 Watch Demo
               </button>
